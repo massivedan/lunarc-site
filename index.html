@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LunArc — The moon. In your frame.</title>
+  <meta name="description" content="LunArc helps landscape photographers capture the moon exactly where they want it. Point. Shoot. Return when the moon is there.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #181C35;
+      --navy-mid: #1E2444;
+      --gold: #E8A430;
+      --gold-dim: rgba(232, 164, 48, 0.15);
+      --white: #F5F0E8;
+      --muted: rgba(245, 240, 232, 0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Stars background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 34% 7%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 56% 24%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 78% 11%, rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 91% 33%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 23% 42%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 71%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 68%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(2px 2px at 72% 82%, rgba(255,255,255,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 38% 91%, rgba(255,255,255,0.35) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ── */
+    .page { position: relative; z-index: 1; }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      border-bottom: 1px solid rgba(232,164,48,0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      margin-bottom: 36px;
+      box-shadow: 0 0 60px rgba(232,164,48,0.2), 0 0 120px rgba(232,164,48,0.08);
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 10vw, 88px);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.5s;
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.6s;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.7s;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 4px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-secondary {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(245,240,232,0.2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover { color: var(--white); border-color: var(--white); }
+
+    /* ── Gold divider ── */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 80px;
+      opacity: 0.4;
+    }
+
+    /* ── Features ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+      max-width: 1000px;
+      margin: 0 auto 100px;
+      padding: 0 24px;
+      border: 1px solid rgba(232,164,48,0.1);
+    }
+
+    .feature {
+      padding: 48px 36px;
+      border-right: 1px solid rgba(232,164,48,0.1);
+      position: relative;
+    }
+
+    .feature:last-child { border-right: none; }
+
+    .feature-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .feature-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ── How it works ── */
+    .how {
+      text-align: center;
+      padding: 0 24px 100px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 300;
+      margin-bottom: 60px;
+      color: var(--white);
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 180px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--gold);
+      background: var(--navy);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── Quote ── */
+    .quote-section {
+      max-width: 640px;
+      margin: 0 auto 100px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--white);
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .quote::before {
+      content: '\201C';
+      position: absolute;
+      left: -10px;
+      top: -10px;
+      font-size: 80px;
+      color: var(--gold);
+      opacity: 0.3;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(232,164,48,0.12);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+    }
+
+    .footer-left {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(245,240,232,0.2);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .features { grid-template-columns: 1fr; }
+      .feature { border-right: none; border-bottom: 1px solid rgba(232,164,48,0.1); }
+      .feature:last-child { border-bottom: none; }
+      .steps::before { display: none; }
+      footer { flex-direction: column; text-align: center; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="icon.png" alt="LunArc">
+      <span class="nav-logo-text">LunArc</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="mailto:hello@getlunarc.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <p class="hero-eyebrow">For landscape photographers</p>
+    <img src="icon.png" alt="LunArc" class="hero-logo">
+    <h1 class="hero-title">Lun<span>Arc</span></h1>
+    <p class="hero-tagline">The moon. In your frame.</p>
+    <p class="hero-desc">
+      Photograph a scene. LunArc tells you exactly when to return 
+      so the moon appears precisely where you want it — with the phase, 
+      timing, and arc path shown on your own photo.
+    </p>
+    <div class="cta-group">
+      <a href="#" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on App Store
+      </a>
+      <a href="privacy.html" class="btn-secondary">Privacy Policy</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="features" id="features">
+    <div class="feature">
+      <div class="feature-number">01</div>
+      <div class="feature-title">Capture</div>
+      <p class="feature-desc">Shoot a scene in the LunArc camera. The app records your exact GPS position, compass heading, camera tilt, and field of view at the moment you press the shutter.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-number">02</div>
+      <div class="feature-title">Calculate</div>
+      <p class="feature-desc">LunArc scans the next two years and finds every date and time the moon will appear within your frame — with phase, illumination, and duration in frame.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-number">03</div>
+      <div class="feature-title">Visualise</div>
+      <p class="feature-desc">Tap any moon window to see the moon's arc drawn directly on your photo. Enters at 9:10 PM. Exits at 1:40 AM. Full Moon. 97% illuminated.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-number">04</div>
+      <div class="feature-title">Return</div>
+      <p class="feature-desc">Set a reminder and LunArc alerts you the morning of. Return to the same spot, same framing. The moon will be exactly where the arc said it would be.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <p class="section-label">The process</p>
+    <h2 class="section-title">Point. Shoot. Return.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-title">Point</div>
+        <p class="step-desc">Frame a scene where you want the moon to appear</p>
+      </div>
+      <div class="step">
+        <div class="step-dot">2</div>
+        <div class="step-title">Shoot</div>
+        <p class="step-desc">LunArc captures the geometry of your composition</p>
+      </div>
+      <div class="step">
+        <div class="step-dot">3</div>
+        <div class="step-title">Plan</div>
+        <p class="step-desc">See the moon's path drawn on your photo for every future window</p>
+      </div>
+      <div class="step">
+        <div class="step-dot">4</div>
+        <div class="step-title">Return</div>
+        <p class="step-desc">Go back when the moon is there. The real shot awaits.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="quote-section">
+    <p class="quote">
+      The moon was really there. LunArc helps you prove it.
+    </p>
+  </section>
+
+  <footer>
+    <div class="footer-left">LunArc · The Massive Works Company</div>
+    <ul class="footer-links">
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="mailto:hello@getlunarc.com">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 The Massive Works Company LLC</div>
+  </footer>
+
+</div>
+</body>
+</html>

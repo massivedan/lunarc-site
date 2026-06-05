@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — LunArc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #181C35;
+      --navy-mid: #1E2444;
+      --gold: #E8A430;
+      --white: #F5F0E8;
+      --muted: rgba(245, 240, 232, 0.55);
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      border-bottom: 1px solid rgba(232,164,48,0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+
+    .back-link {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 72px 24px 100px;
+    }
+
+    .page-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .last-updated {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 56px;
+      letter-spacing: 0.06em;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 56px;
+    }
+
+    .intro {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 56px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    ul li {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    ul li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    .highlight-box {
+      border: 1px solid rgba(232,164,48,0.2);
+      border-left: 3px solid var(--gold);
+      padding: 20px 24px;
+      margin: 24px 0;
+      background: rgba(232,164,48,0.04);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: var(--white);
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(232,164,48,0.3);
+      transition: border-color 0.2s;
+    }
+
+    a:hover { border-color: var(--gold); }
+
+    footer {
+      border-top: 1px solid rgba(232,164,48,0.12);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(245,240,232,0.2);
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 20px 24px; }
+      .content { padding: 48px 24px 80px; }
+      footer { padding: 24px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="icon.png" alt="LunArc">
+      <span class="nav-logo-text">LunArc</span>
+    </a>
+    <a href="/" class="back-link">← Back to home</a>
+  </nav>
+
+  <div class="content">
+    <p class="page-label">Legal</p>
+    <h1 class="page-title">Privacy Policy</h1>
+    <p class="last-updated">Last updated: June 2026</p>
+    <div class="divider"></div>
+
+    <p class="intro">
+      LunArc is built for photographers who want to plan their shots with care. 
+      We've applied the same care to your privacy. This policy explains exactly 
+      what we collect, why, and what we never do.
+    </p>
+
+    <div class="highlight-box">
+      <p>LunArc requires no account, no login, and no personal information. 
+      You are identified only by an anonymous device ID generated locally on your phone.</p>
+    </div>
+
+    <section>
+      <h2>Who we are</h2>
+      <p>LunArc is developed and published by The Massive Works Company LLC. 
+      If you have any questions about this policy, contact us at 
+      <a href="mailto:hello@getlunarc.com">hello@getlunarc.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>What we collect</h2>
+      <p>LunArc collects the minimum necessary to make the app work:</p>
+      <ul>
+        <li><strong style="color:var(--white)">Location (GPS)</strong> — used to calculate moon rise and set times, compass heading, and moon window predictions for your saved shots. Your exact coordinates are stored locally on your device and uploaded to secure cloud storage only as part of shot metadata. We never sell or share your location.</li>
+        <li><strong style="color:var(--white)">Camera</strong> — photos you take in LunArc are stored locally on your device and backed up to private cloud storage (Supabase) associated with your anonymous device ID. Photos are never accessible to anyone other than you.</li>
+        <li><strong style="color:var(--white)">Device motion and orientation</strong> — compass heading, pitch, and tilt at the moment you take a photo. Used solely to calculate the field of view for moon window predictions.</li>
+        <li><strong style="color:var(--white)">Anonymous usage analytics</strong> — basic event data (e.g. "user opened app", "moon window viewed") associated only with a randomly generated anonymous ID. No name, email, or personal identity is ever attached to this data. Used to understand how the app is used so we can improve it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What we never collect</h2>
+      <ul>
+        <li>Your name, email address, or any personal identity</li>
+        <li>Your contacts, calendar, or any other app data</li>
+        <li>Any data for advertising purposes</li>
+        <li>Any data sold to third parties</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Anonymous device ID</h2>
+      <p>On first launch, LunArc generates a random identifier and stores it locally on your device. This ID has no connection to your identity — it is simply a way to associate your photos and saved shots with your device across app sessions. If you delete and reinstall LunArc, a new anonymous ID is generated.</p>
+    </section>
+
+    <section>
+      <h2>Third-party services</h2>
+      <p>LunArc uses the following third-party services:</p>
+      <ul>
+        <li><strong style="color:var(--white)">Apple WeatherKit</strong> — provides current weather data (temperature, cloud cover, precipitation, visibility) for your current location. Subject to <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank">Apple's WeatherKit terms</a>. Weather data is fetched in real time and not stored.</li>
+        <li><strong style="color:var(--white)">Supabase</strong> — provides secure cloud storage for your photos and anonymous analytics events. Photos are stored in a private bucket accessible only via time-limited signed URLs. Supabase processes data in accordance with their <a href="https://supabase.com/privacy" target="_blank">privacy policy</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Photo storage and security</h2>
+      <p>Photos you take in LunArc are stored in two places:</p>
+      <ul>
+        <li>Locally on your device in the app's private file system</li>
+        <li>In a private Supabase Storage bucket, accessible only via time-limited signed URLs generated by the app</li>
+      </ul>
+      <p>Photos stored in Supabase are associated with your anonymous device ID only. They are not viewable by The Massive Works Company or any third party. Only the app on your device can generate a signed URL to view your photos.</p>
+    </section>
+
+    <section>
+      <h2>Data retention</h2>
+      <p>Your photos and shot data remain in cloud storage until you delete them within the app. Anonymous analytics events are retained for up to 12 months. You can request deletion of all data associated with your anonymous device ID by contacting us at <a href="mailto:hello@getlunarc.com">hello@getlunarc.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>Children's privacy</h2>
+      <p>LunArc is not directed at children under 13 and we do not knowingly collect any information from children.</p>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p>If we make material changes to this policy, we will update the date at the top of this page. Continued use of LunArc after changes constitutes acceptance of the updated policy.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Questions about privacy? We're happy to help.</p>
+      <p><a href="mailto:hello@getlunarc.com">hello@getlunarc.com</a></p>
+      <p style="margin-top:8px">The Massive Works Company LLC</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-left">LunArc · The Massive Works Company</div>
+    <div class="footer-copy">© 2026 The Massive Works Company LLC</div>
+  </footer>
+
+</body>
+</html>
