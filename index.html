@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* ── Stars background ── */
     body::before {
       content: '';
       position: fixed;
@@ -54,10 +53,8 @@
       z-index: 0;
     }
 
-    /* ── Layout ── */
     .page { position: relative; z-index: 1; }
 
-    /* ── Nav ── */
     nav {
       display: flex;
       align-items: center;
@@ -110,28 +107,17 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 80px 24px 60px;
-      position: relative;
-    }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.2s;
+      padding: 100px 24px 80px;
     }
 
     .hero-logo {
-      width: 120px;
-      height: 120px;
-      border-radius: 26px;
-      margin-bottom: 36px;
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      margin-bottom: 40px;
       box-shadow: 0 0 60px rgba(232,164,48,0.2), 0 0 120px rgba(232,164,48,0.08);
       opacity: 0;
-      animation: fadeUp 0.9s ease forwards 0.3s;
+      animation: fadeUp 0.9s ease forwards 0.2s;
     }
 
     .hero-title {
@@ -141,29 +127,41 @@
       line-height: 1;
       letter-spacing: 0.06em;
       color: var(--white);
-      margin-bottom: 8px;
+      margin-bottom: 32px;
       opacity: 0;
-      animation: fadeUp 1s ease forwards 0.4s;
+      animation: fadeUp 1s ease forwards 0.3s;
     }
 
     .hero-title span { color: var(--gold); }
 
-    .hero-tagline {
+    .hero-opening {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(18px, 3vw, 26px);
+      font-size: clamp(20px, 3.5vw, 30px);
       font-weight: 300;
       font-style: italic;
+      line-height: 1.6;
+      color: var(--white);
+      max-width: 600px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.85;
       color: var(--muted);
-      margin-bottom: 48px;
+      margin-bottom: 24px;
       opacity: 0;
       animation: fadeUp 1s ease forwards 0.5s;
     }
 
-    .hero-desc {
-      max-width: 480px;
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--muted);
+    .hero-simple {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-style: italic;
+      color: var(--gold);
       margin-bottom: 52px;
       opacity: 0;
       animation: fadeUp 1s ease forwards 0.6s;
@@ -211,56 +209,12 @@
 
     .btn-secondary:hover { color: var(--white); border-color: var(--white); }
 
-    /* ── Gold divider ── */
     .divider {
       width: 60px;
       height: 1px;
       background: var(--gold);
       margin: 0 auto 80px;
       opacity: 0.4;
-    }
-
-    /* ── Features ── */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2px;
-      max-width: 1000px;
-      margin: 0 auto 100px;
-      padding: 0 24px;
-      border: 1px solid rgba(232,164,48,0.1);
-    }
-
-    .feature {
-      padding: 48px 36px;
-      border-right: 1px solid rgba(232,164,48,0.1);
-      position: relative;
-    }
-
-    .feature:last-child { border-right: none; }
-
-    .feature-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 300;
-      color: var(--gold);
-      opacity: 0.2;
-      line-height: 1;
-      margin-bottom: 20px;
-    }
-
-    .feature-title {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .feature-desc {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--muted);
     }
 
     /* ── How it works ── */
@@ -344,6 +298,44 @@
       color: var(--muted);
     }
 
+    /* ── Magic section ── */
+    .magic {
+      max-width: 680px;
+      margin: 0 auto 100px;
+      padding: 0 24px;
+      text-align: center;
+      border: 1px solid rgba(232,164,48,0.12);
+      border-radius: 4px;
+      padding: 60px 48px;
+    }
+
+    .magic-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .magic-title span { color: var(--gold); }
+
+    .magic-desc {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .magic-closer {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--gold);
+      margin-top: 24px;
+    }
+
     /* ── Quote ── */
     .quote-section {
       max-width: 640px;
@@ -359,21 +351,16 @@
       font-style: italic;
       line-height: 1.5;
       color: var(--white);
-      position: relative;
-      padding: 0 20px;
     }
 
-  
-
-    /* ── Footer ── */
     footer {
       border-top: 1px solid rgba(232,164,48,0.12);
       padding: 40px 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: gap;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .footer-left {
@@ -406,19 +393,15 @@
       letter-spacing: 0.08em;
     }
 
-    /* ── Animations ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── Mobile ── */
     @media (max-width: 640px) {
       nav { padding: 20px 24px; }
       .nav-links { display: none; }
-      .features { grid-template-columns: 1fr; }
-      .feature { border-right: none; border-bottom: 1px solid rgba(232,164,48,0.1); }
-      .feature:last-child { border-bottom: none; }
+      .magic { padding: 40px 24px; }
       .steps::before { display: none; }
       footer { flex-direction: column; text-align: center; padding: 32px 24px; }
     }
@@ -440,22 +423,55 @@
   </nav>
 
   <section class="hero">
-    <p class="hero-eyebrow">For photographers and moon lovers</p>
     <img src="icon.png" alt="LunArc" class="hero-logo">
     <h1 class="hero-title">Lun<span>Arc</span></h1>
-    <p class="hero-tagline">The moon. In your frame.</p>
-    <p class="hero-desc">
-      Photograph a scene. LunArc tells you exactly when to return 
-      so the moon appears precisely where you want it — with the phase, 
-      timing, and arc path shown on your own photo.
+
+    <p class="hero-opening">
+      There's a moment every landscape photographer chases —<br>
+      when the moon hangs exactly where you imagined it,<br>
+      over the scene you've been waiting for.
     </p>
+
+    <p class="hero-desc">
+      Photograph a scene. LunArc shows you the moon's path drawn 
+      as an arc on your own photo — on every future date it will 
+      appear in your frame. The phase, the timing, the trajectory. 
+      Set a reminder. Return.
+    </p>
+
+    <p class="hero-simple">No calculations. No charts. Just the shot you've been waiting for.</p>
+
     <div class="cta-group">
       <a href="#" class="btn-primary">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Download on App Store
+        Available on the App Store
       </a>
       <a href="privacy.html" class="btn-secondary">Privacy Policy</a>
     </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="magic">
+    <h2 class="magic-title">
+      The moon was <span>really</span> there.<br>
+      LunArc helps you plan for it.
+    </h2>
+    <p class="magic-desc">
+      Photograph a scene — a church at the end of a street, 
+      a tree silhouetted against the sky, a coastline at dusk. 
+      LunArc records the geometry of that moment: where you stood, 
+      which direction you faced, how wide your frame was.
+    </p>
+    <p class="magic-desc">
+      Then it finds every future night when the moon will rise 
+      into that exact frame. Tap any window and see the arc — 
+      the moon's path drawn on your photo, with entry time, 
+      exit time, and phase.
+    </p>
+    <p class="magic-closer">
+      The shot you imagined is out there. LunArc tells you when to show up.
+    </p>
   </section>
 
   <section class="how" id="how">
@@ -475,7 +491,7 @@
       <div class="step">
         <div class="step-dot">3</div>
         <div class="step-title">Plan</div>
-        <p class="step-desc">See the moon's path drawn on your photo for every future window</p>
+        <p class="step-desc">See the moon's arc drawn on your photo for every future window</p>
       </div>
       <div class="step">
         <div class="step-dot">4</div>
