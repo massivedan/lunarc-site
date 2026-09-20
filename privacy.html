@@ -220,7 +220,7 @@
   <div class="content">
     <p class="page-label">Legal</p>
     <h1 class="page-title">Privacy Policy</h1>
-    <p class="last-updated">Last updated: June 2026</p>
+    <p class="last-updated">Last updated: September 2026</p>
     <div class="divider"></div>
 
     <p class="intro">
@@ -230,8 +230,11 @@
     </p>
 
     <div class="highlight-box">
-      <p>LunArc requires no account, no login, and no personal information. 
-      You are identified only by an anonymous device ID generated locally on your phone.</p>
+      <p>LunArc requires no account and no personal information. You are identified
+      only by an anonymous ID. Your location never leaves your device — it is used
+      on your phone to do the maths, and nothing more. You can connect an Apple ID
+      if you want your photos recoverable on a new phone; even then, we ask Apple
+      for nothing about you.</p>
     </div>
 
     <section>
@@ -245,8 +248,8 @@
       <h2>What we collect</h2>
       <p>LunArc collects the minimum necessary to make the app work:</p>
       <ul>
-        <li><strong style="color:var(--white)">Location (GPS)</strong> — used to calculate moon rise and set times, compass heading, and moon window predictions for your saved shots. Your exact coordinates are stored locally on your device and uploaded to secure cloud storage only as part of shot metadata. We never sell or share your location.</li>
-        <li><strong style="color:var(--white)">Camera</strong> — photos you take in LunArc are stored locally on your device and backed up to private cloud storage (Supabase) associated with your anonymous device ID. Photos are never accessible to anyone other than you.</li>
+        <li><strong style="color:var(--white)">Location (GPS)</strong> — used to calculate moon rise and set times, compass heading, and moon window predictions for your saved shots. Your coordinates are stored only on your device, in the app's private database. <strong style="color:var(--white)">They are never uploaded to our servers</strong>, they are not embedded in the photos we back up, and they never appear in analytics. We do not sell or share your location because we do not have it.</li>
+        <li><strong style="color:var(--white)">Camera</strong> — photos you take in LunArc are stored locally on your device and backed up to private cloud storage (Supabase) associated with your anonymous ID. No other LunArc user can read them; see <a href="#photos">Photo storage and security</a> for the limits of that.</li>
         <li><strong style="color:var(--white)">Device motion and orientation</strong> — compass heading, pitch, and tilt at the moment you take a photo. Used solely to calculate the field of view for moon window predictions.</li>
         <li><strong style="color:var(--white)">Anonymous usage analytics</strong> — basic event data (e.g. "user opened app", "moon window viewed") associated only with a randomly generated anonymous ID. No name, email, or personal identity is ever attached to this data. Used to understand how the app is used so we can improve it.</li>
       </ul>
@@ -255,7 +258,7 @@
     <section>
       <h2>What we never collect</h2>
       <ul>
-        <li>Your name, email address, or any personal identity</li>
+        <li>Your name, email address, or any personal identity — including when you sign in with Apple, where we request neither</li>
         <li>Your contacts, calendar, or any other app data</li>
         <li>Any data for advertising purposes</li>
         <li>Any data sold to third parties</li>
@@ -263,32 +266,67 @@
     </section>
 
     <section>
-      <h2>Anonymous device ID</h2>
-      <p>On first launch, LunArc generates a random identifier and stores it locally on your device. This ID has no connection to your identity — it is simply a way to associate your photos and saved shots with your device across app sessions. If you delete and reinstall LunArc, a new anonymous ID is generated.</p>
+      <h2>Your anonymous ID</h2>
+      <p>On first launch, LunArc signs you in anonymously with Supabase. This produces a random identifier with no connection to your name, email, or any real-world identity — it exists so your photos can be stored privately and returned only to you.</p>
+      <p><strong style="color:var(--white)">This ID is kept in your device's secure keychain, which means it survives deleting and reinstalling the app.</strong> That is deliberate: it is what allows your photo backups to still be there if you reinstall LunArc or move to a new phone. It also means reinstalling does not give you a fresh identity.</p>
+      <p>You can delete your account, and everything attached to it, at any time from Settings in the app. See <a href="#deletion">Data retention and deletion</a> below.</p>
+    </section>
+
+    <section>
+      <h2>Sign in with Apple</h2>
+      <p>Connecting your Apple ID is optional. Without it, LunArc works exactly as described above — the only difference is that your photo backups are reachable only from a device that still has your anonymous ID.</p>
+      <p><strong style="color:var(--white)">We ask Apple for nothing about you.</strong> Sign in with Apple can share your name and email address; LunArc requests neither. All we receive is the anonymous identifier Apple issues for this app, which lets us recognise the same person signing in on a different phone. It is not your Apple ID, not an email address, and cannot be used to contact you.</p>
+      <p>Connecting your Apple ID attaches it to the anonymous account you already have — your existing shots and photos stay exactly where they are.</p>
     </section>
 
     <section>
       <h2>Third-party services</h2>
       <p>LunArc uses the following third-party services:</p>
       <ul>
+        <li><strong style="color:var(--white)">Sign in with Apple</strong> — optional, and used only to recognise you on another device. LunArc requests no name or email. Governed by <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's privacy policy</a>.</li>
         <li><strong style="color:var(--white)">Apple WeatherKit</strong> — provides current weather data (temperature, cloud cover, precipitation, visibility) for your current location. Subject to <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank">Apple's WeatherKit terms</a>. Weather data is fetched in real time and not stored.</li>
         <li><strong style="color:var(--white)">Supabase</strong> — provides secure cloud storage for your photos and anonymous analytics events. Photos are stored in a private bucket accessible only via time-limited signed URLs. Supabase processes data in accordance with their <a href="https://supabase.com/privacy" target="_blank">privacy policy</a>.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Photo storage and security</h2>
+      <h2 id="photos">Photo storage and security</h2>
       <p>Photos you take in LunArc are stored in two places:</p>
       <ul>
         <li>Locally on your device in the app's private file system</li>
         <li>In a private Supabase Storage bucket, accessible only via time-limited signed URLs generated by the app</li>
       </ul>
-      <p>Photos stored in Supabase are associated with your anonymous device ID only. They are not viewable by The Massive Works Company or any third party. Only the app on your device can generate a signed URL to view your photos.</p>
+      <p>Photos are associated with your anonymous ID only, and access rules on the storage bucket mean no other LunArc user can read them. Within the app, only your device can generate a signed URL to view your photos.</p>
+      <p>To be straightforward about the limits of that: we operate the storage account, so our administrators are technically able to access stored files. We access them only where it is necessary to run or debug the service, and we do not browse, share, or sell your photos. Supabase, as our storage provider, can likewise access data in the course of operating their platform.</p>
     </section>
 
     <section>
-      <h2>Data retention</h2>
-      <p>Your photos and shot data remain in cloud storage until you delete them within the app. Anonymous analytics events are retained for up to 12 months. You can request deletion of all data associated with your anonymous device ID by contacting us at <a href="mailto:hello@getlunarc.com">hello@getlunarc.com</a>.</p>
+      <h2 id="deletion">Data retention and deletion</h2>
+      <p>Your shots — locations, headings, and moon window predictions — live only on your device, so deleting the app removes them.</p>
+      <p>Photo backups remain in cloud storage until you delete the shot in LunArc. Deleting a shot deletes the backed-up photo as well; if your device is offline at the time, the deletion is queued and completed the next time the app runs.</p>
+      <p>Anonymous analytics events are retained for up to 12 months and then deleted automatically.</p>
+
+      <div class="highlight-box">
+        <p><strong>Deleting everything.</strong> Settings → Delete account removes your backed-up photos, your analytics events, and your account itself from our servers, and clears your shots and photos from this device. It takes effect immediately and cannot be undone. No email, no waiting.</p>
+      </div>
+
+      <p>If you would rather we handled it, or you no longer have the app installed, write to <a href="mailto:hello@getlunarc.com">hello@getlunarc.com</a> and we will action it within 30 days.</p>
+    </section>
+
+    <section>
+      <h2>Where your data is stored</h2>
+      <p>Photo backups and analytics events are held in cloud infrastructure operated by Supabase, and may be processed in a country other than your own. Supabase's handling of that data is governed by their <a href="https://supabase.com/privacy" target="_blank">privacy policy</a>. Everything else — your shots, coordinates, and moon window calculations — stays on your device.</p>
+    </section>
+
+    <section>
+      <h2>Your choices</h2>
+      <ul>
+        <li>Camera, location, motion, and notification permissions can each be revoked at any time in iOS Settings. LunArc keeps working without them, but shots taken afterwards cannot be positioned accurately.</li>
+        <li>Moon window reminders are scheduled on your device. No reminder content is sent to us or to Apple's push servers.</li>
+        <li>Connecting your Apple ID is optional, and we request no name or email from Apple when you do.</li>
+        <li>Deleting a shot in LunArc removes it from your device and from cloud storage.</li>
+        <li>To remove everything, including your account: Settings → Delete account, in the app.</li>
+      </ul>
     </section>
 
     <section>
