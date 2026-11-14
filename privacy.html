@@ -231,10 +231,10 @@
 
     <div class="highlight-box">
       <p>LunArc requires no account and no personal information. You are identified
-      only by an anonymous ID. Your location never leaves your device — it is used
-      on your phone to do the maths, and nothing more. You can connect an Apple ID
-      if you want your photos recoverable on a new phone; even then, we ask Apple
-      for nothing about you.</p>
+      only by an anonymous ID. Your exact location stays on your device; the only
+      location we keep is an approximate one (to about a kilometre) in the backup of
+      your shots. You can connect an Apple ID if you want your shots recoverable on a
+      new phone; even then, we ask Apple for nothing about you.</p>
     </div>
 
     <section>
@@ -248,7 +248,8 @@
       <h2>What we collect</h2>
       <p>LunArc collects the minimum necessary to make the app work:</p>
       <ul>
-        <li><strong style="color:var(--white)">Location (GPS)</strong> — used to calculate moon rise and set times, compass heading, and moon window predictions for your saved shots. Your coordinates are stored only on your device, in the app's private database. <strong style="color:var(--white)">They are never uploaded to our servers</strong>, they are not embedded in the photos we back up, and they never appear in analytics. We do not sell or share your location because we do not have it.</li>
+        <li><strong style="color:var(--white)">Location (GPS)</strong> — used to calculate moon rise and set times, compass heading, and moon window predictions for your saved shots. Your exact coordinates are stored only on your device, in the app's private database. <strong style="color:var(--white)">The backup of your shots holds only an approximate location, rounded to about a kilometre</strong> — enough to recompute moon windows if you reinstall or change phones, not enough to identify an address. Coordinates are not embedded in the photos we back up, and they never appear in analytics. We do not sell or share your location.</li>
+        <li><strong style="color:var(--white)">Shot details</strong> — for each shot, the time it was taken, the compass heading, tilt, and field of view, the place name shown in the app, and the approximate location above. Backed up alongside the photo and associated with your anonymous ID, so your library comes back after reinstalling LunArc or on a new phone.</li>
         <li><strong style="color:var(--white)">Camera</strong> — photos you take in LunArc are stored locally on your device and backed up to private cloud storage (Supabase) associated with your anonymous ID. No other LunArc user can read them; see <a href="#photos">Photo storage and security</a> for the limits of that.</li>
         <li><strong style="color:var(--white)">Device motion and orientation</strong> — compass heading, pitch, and tilt at the moment you take a photo. Used solely to calculate the field of view for moon window predictions.</li>
         <li><strong style="color:var(--white)">Anonymous usage analytics</strong> — basic event data (e.g. "user opened app", "moon window viewed") associated only with a randomly generated anonymous ID. No name, email, or personal identity is ever attached to this data. Used to understand how the app is used so we can improve it.</li>
@@ -274,7 +275,7 @@
 
     <section>
       <h2>Sign in with Apple</h2>
-      <p>Connecting your Apple ID is optional. Without it, LunArc works exactly as described above — the only difference is that your photo backups are reachable only from a device that still has your anonymous ID.</p>
+      <p>Connecting your Apple ID is optional. Without it, LunArc works exactly as described above — the only difference is that your backups are reachable only from a device that still has your anonymous ID.</p>
       <p><strong style="color:var(--white)">We ask Apple for nothing about you.</strong> Sign in with Apple can share your name and email address; LunArc requests neither. All we receive is the anonymous identifier Apple issues for this app, which lets us recognise the same person signing in on a different phone. It is not your Apple ID, not an email address, and cannot be used to contact you.</p>
       <p>Connecting your Apple ID attaches it to the anonymous account you already have — your existing shots and photos stay exactly where they are.</p>
     </section>
@@ -285,7 +286,7 @@
       <ul>
         <li><strong style="color:var(--white)">Sign in with Apple</strong> — optional, and used only to recognise you on another device. LunArc requests no name or email. Governed by <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's privacy policy</a>.</li>
         <li><strong style="color:var(--white)">Apple WeatherKit</strong> — provides current weather data (temperature, cloud cover, precipitation, visibility) for your current location. Subject to <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank">Apple's WeatherKit terms</a>. Weather data is fetched in real time and not stored.</li>
-        <li><strong style="color:var(--white)">Supabase</strong> — provides secure cloud storage for your photos and anonymous analytics events. Photos are stored in a private bucket accessible only via time-limited signed URLs. Supabase processes data in accordance with their <a href="https://supabase.com/privacy" target="_blank">privacy policy</a>.</li>
+        <li><strong style="color:var(--white)">Supabase</strong> — provides secure cloud storage for your photos, the backup of your shot details, and anonymous analytics events. Photos are stored in a private bucket accessible only via time-limited signed URLs. Supabase processes data in accordance with their <a href="https://supabase.com/privacy" target="_blank">privacy policy</a>.</li>
         <li><strong style="color:var(--white)">RevenueCat</strong> — processes LunArc Pro purchases. Apple handles payment; RevenueCat receives your purchase history (which product, when, and whether it is active) linked to your anonymous ID, so a purchase follows you to a new device. It receives no payment card details, name, or email. Governed by <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's privacy policy</a>.</li>
       </ul>
     </section>
@@ -303,12 +304,12 @@
 
     <section>
       <h2 id="deletion">Data retention and deletion</h2>
-      <p>Your shots — locations, headings, and moon window predictions — live only on your device, so deleting the app removes them.</p>
-      <p>Photo backups remain in cloud storage until you delete the shot in LunArc. Deleting a shot deletes the backed-up photo as well; if your device is offline at the time, the deletion is queued and completed the next time the app runs.</p>
+      <p>Your shots live on your device, with a backup of each shot's details and photo in cloud storage. Deleting the app removes the on-device copy; the backup stays so that reinstalling brings your library back. Moon window predictions are never backed up — the app recalculates them.</p>
+      <p>Backups remain until you delete the shot in LunArc. Deleting a shot deletes its backed-up details and photo as well; if your device is offline at the time, the deletion is queued and completed the next time the app runs.</p>
       <p>Anonymous analytics events are retained for up to 12 months and then deleted automatically.</p>
 
       <div class="highlight-box">
-        <p><strong>Deleting everything.</strong> Settings → Delete account removes your backed-up photos, your analytics events, and your account itself from our servers, and clears your shots and photos from this device. It takes effect immediately and cannot be undone. No email, no waiting.</p>
+        <p><strong>Deleting everything.</strong> Settings → Delete account removes your backed-up photos and shot details, your analytics events, and your account itself from our servers, and clears your shots and photos from this device. It takes effect immediately and cannot be undone. No email, no waiting.</p>
       </div>
 
       <p>If you would rather we handled it, or you no longer have the app installed, write to <a href="mailto:hello@getlunarc.com">hello@getlunarc.com</a> and we will action it within 30 days.</p>
